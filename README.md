@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Startup Ecosystem Opportunity Intelligence
 
 ## Project Objective
@@ -40,3 +41,7 @@ The model was trained to predict article categories based on article titles.
 
 ## Conclusion
 The project demonstrates how machine learning and natural language processing techniques can be used to classify startup-related news articles into different categories.
+=======
+# Startup-Ecosystem-Opportunity-Intelligence
+ML project for analyzing real GDELT startup news to predict startup ecosystem opportunities.
+>>>>>>> 898e966ebb0b57e0df74a7e9ae6fb0d487d1675d
