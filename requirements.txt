@@ -1,0 +1,40 @@
+import pandas as pd
+
+print("Loading dataset...")
+
+df = pd.read_csv("data/raw/data.csv")
+
+print("Dataset loaded successfully!")
+
+keywords = [
+    "startup",
+    "funding",
+    "investment",
+    "venture",
+    "unicorn",
+    "accelerator",
+    "incubator",
+    "seed funding",
+    "angel investor",
+    "IPO"
+]
+
+df["combined_text"] = (
+    df["title"].fillna("") + " " +
+    df["description"].fillna("") + " " +
+    df["content"].fillna("")
+)
+
+startup_df = df[
+    df["combined_text"].str.contains("|".join(keywords), case=False, na=False)
+]
+
+startup_df.to_csv("data/processed/startup_news.csv", index=False)
+
+print("Original Dataset Shape:", df.shape)
+print("Filtered Dataset Shape:", startup_df.shape)
+
+print("\nFirst 5 Startup Articles:")
+print(startup_df[["title", "category"]].head())
+
+print("\nFiltering completed successfully!")
